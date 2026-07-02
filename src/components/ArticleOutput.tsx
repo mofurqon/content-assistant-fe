@@ -12,15 +12,14 @@ function extractTitle(article: string): string | null {
   return match ? match[1].trim() : null;
 }
 
-function avgScore(evaluations: PipelineResponse["evaluations"]): number | null {
+function bestScore(evaluations: PipelineResponse["evaluations"]): number | null {
   if (!evaluations.length) return null;
-  const sum = evaluations.reduce((acc, e) => acc + e.average, 0);
-  return sum / evaluations.length;
+  return Math.max(...evaluations.map((e) => e.average));
 }
 
 export default function ArticleOutput({ result }: Props) {
   const title = extractTitle(result.article);
-  const overallAvg = avgScore(result.evaluations);
+  const overallAvg = bestScore(result.evaluations);
 
   function handleDownload() {
     const blob = new Blob([result.article], { type: "text/markdown" });
@@ -42,7 +41,7 @@ export default function ArticleOutput({ result }: Props) {
           )}
           {overallAvg !== null && (
             <p className="mt-1 text-sm text-gray-500">
-              Overall quality score:{" "}
+              Best quality score:{" "}
               <span className="font-semibold text-brand-600">{overallAvg.toFixed(1)} / 5</span>
             </p>
           )}

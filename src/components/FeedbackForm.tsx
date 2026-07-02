@@ -63,15 +63,11 @@ export default function FeedbackForm({ draft, loading, onSubmit }: Props) {
           className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading && <Spinner />}
-          {loading ? "Running…" : "Submit feedback"}
-        </button>
-        <button
-          onClick={() => onSubmit("")}
-          disabled={loading}
-          className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {loading && <Spinner />}
-          Looks good, finalize
+          {loading
+            ? "Running…"
+            : feedback.trim()
+              ? "Submit feedback"
+              : "Looks good, finalize"}
         </button>
       </div>
     </div>
